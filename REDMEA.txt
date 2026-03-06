@@ -1,0 +1,117 @@
+Healthcare Data Analysis – SQL Project
+
+Overview
+
+This project focuses on analyzing a healthcare dataset using SQL Server.
+The objective is to practice database preparation, data exploration, and
+SQL query writing in order to extract useful insights from medical
+billing data.
+
+The dataset represents a simplified healthcare system containing
+information about: - Patients - Physicians - Medical procedures (CPT
+codes) - Diagnoses - Insurance payers - Transactions (charges, payments,
+adjustments) - Service locations
+
+The project demonstrates how relational databases and SQL can be used to
+analyze real-world healthcare data.
+
+
+
+Database Structure
+
+The database follows a Star Schema structure:
+
+Fact Table
+
+FactTable Contains transactional medical billing information.
+
+Main measures: - CPTUnits → Number of medical procedures performed -
+GrossCharge → Amount charged - Payment → Amount paid - Adjustment →
+Financial adjustment - AR → Accounts receivable
+
+Foreign keys link the fact table to dimension tables.
+
+
+
+Dimension Tables
+
+dimPatient Contains patient demographic information: - Name - Email -
+Gender - Age - City - State
+
+dimPhysician Contains information about healthcare providers: - Provider
+name - Specialty - Workload (FTE)
+
+dimCptCode Contains CPT procedure codes and their groups.
+
+dimDiagnosisCode Contains diagnosis codes and descriptions.
+
+dimLocation Contains service locations where medical procedures were
+performed.
+
+dimPayer Contains insurance payer types such as Medicare, Medicaid, or
+Commercial.
+
+dimTransaction Contains transaction types such as: - Charge - Payment -
+Adjustment - Bill - Denial - Invoice
+
+
+
+Project Steps
+
+1. Database Preparation
+
+-   Creation of fact and dimension tables in SQL Server.
+-   Definition of primary keys.
+-   Importation of the dataset.
+-   Creation of foreign keys linking the fact table to dimension tables.
+
+2. Data Exploration
+
+Basic SQL queries were used to: - Inspect tables - Understand the
+structure of the dataset - Identify important columns for analysis
+
+Example: - CPTUnits → number of procedures - GrossCharge → amount
+billed - Payment → amount received
+
+3. SQL Analysis Queries
+
+Several analytical SQL queries were created to extract insights from the
+dataset.
+
+Examples of analyses performed:
+
+1.  Count of transactions with GrossCharge greater than $100
+2.  Number of unique patients
+3.  Number of CPT codes per CPT group
+4.  Number of physicians who submitted Medicare claims
+5.  CPT codes with more than 100 units
+6.  Medical specialty with the highest total payments
+7.  CPT units related to diagnoses starting with letter “J”
+8.  Demographic report of patients grouped by age
+9.  Financial analysis per physician
+10. Financial analysis per transaction type
+
+These queries demonstrate the use of: - SELECT - WHERE - JOIN - GROUP
+BY - HAVING - COUNT - SUM - CASE
+
+
+
+Key Insights
+
+This project highlights several important analytical concepts:
+
+-   Healthcare billing data can be analyzed using relational databases.
+-   Fact tables store measurable events, while dimension tables store
+    descriptive information.
+-   SQL joins allow linking transactions with patient, physician, and
+    diagnosis information.
+-   Aggregations help identify patterns such as the most common
+    procedures or the most profitable specialties.
+
+
+
+Technologies Used
+
+-   SQL Server
+-   SQL (Structured Query Language)
+-   Excel (for initial dataset exploration)
