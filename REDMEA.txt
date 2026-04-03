@@ -1,117 +1,139 @@
-Healthcare Data Analysis – SQL Project
-
-Overview
+🏥 Healthcare Data Analysis – SQL Project
+🧾 Overview
 
 This project focuses on analyzing a healthcare dataset using SQL Server.
-The objective is to practice database preparation, data exploration, and
-SQL query writing in order to extract useful insights from medical
-billing data.
+The main objective is to practice:
 
-The dataset represents a simplified healthcare system containing
-information about: - Patients - Physicians - Medical procedures (CPT
-codes) - Diagnoses - Insurance payers - Transactions (charges, payments,
-adjustments) - Service locations
+Database design & preparation
+Data exploration
+SQL query writing
+Extracting meaningful insights from medical billing data
 
-The project demonstrates how relational databases and SQL can be used to
-analyze real-world healthcare data.
+The dataset represents a simplified healthcare system including:
 
+👤 Patients
+👨‍⚕️ Physicians
+🧬 Medical procedures (CPT codes)
+🩺 Diagnoses
+🏦 Insurance payers
+💰 Transactions (charges, payments, adjustments)
+📍 Service locations
+🏗️ Database Structure
 
+The database is designed using a Star Schema:
 
-Database Structure
+⭐ Fact Table
 
-The database follows a Star Schema structure:
+FactTable contains transactional medical billing data.
 
-Fact Table
+Main Measures:
 
-FactTable Contains transactional medical billing information.
+🔢 CPTUnits → Number of procedures performed
+💲 GrossCharge → Amount billed
+💵 Payment → Amount received
+⚖️ Adjustment → Financial adjustments
+📊 AR (Accounts Receivable)
 
-Main measures: - CPTUnits → Number of medical procedures performed -
-GrossCharge → Amount charged - Payment → Amount paid - Adjustment →
-Financial adjustment - AR → Accounts receivable
+➡️ Foreign keys connect the fact table to all dimension tables.
 
-Foreign keys link the fact table to dimension tables.
+📚 Dimension Tables
+👤 dimPatient
 
+Patient demographic data:
 
+Name, Email
+Gender, Age
+City, State
+👨‍⚕️ dimPhysician
 
-Dimension Tables
+Healthcare providers information:
 
-dimPatient Contains patient demographic information: - Name - Email -
-Gender - Age - City - State
+Provider Name
+Specialty
+Workload (FTE)
+🧬 dimCptCode
+CPT procedure codes
+CPT groups
+🩺 dimDiagnosisCode
+Diagnosis codes
+Descriptions
+📍 dimLocation
+Service locations
+🏦 dimPayer
+Insurance types (Medicare, Medicaid, Commercial)
+💰 dimTransaction
+Transaction types:
+Charge
+Payment
+Adjustment
+Bill
+Denial
+Invoice
+⚙️ Project Steps
+1️⃣ Database Preparation
+Creation of fact & dimension tables
+Definition of Primary Keys
+Data import into SQL Server
+Creation of Foreign Keys
+2️⃣ Data Exploration
 
-dimPhysician Contains information about healthcare providers: - Provider
-name - Specialty - Workload (FTE)
+Basic SQL queries were used to:
 
-dimCptCode Contains CPT procedure codes and their groups.
+Inspect tables
+Understand dataset structure
+Identify key variables
 
-dimDiagnosisCode Contains diagnosis codes and descriptions.
+Examples:
 
-dimLocation Contains service locations where medical procedures were
-performed.
+CPTUnits → number of procedures
+GrossCharge → billed amount
+Payment → received amount
+3️⃣ SQL Analysis Queries
 
-dimPayer Contains insurance payer types such as Medicare, Medicaid, or
-Commercial.
+Multiple analytical queries were created to extract insights.
 
-dimTransaction Contains transaction types such as: - Charge - Payment -
-Adjustment - Bill - Denial - Invoice
+📊 Examples of Analysis:
+Count of transactions with GrossCharge > 100
+Number of unique patients
+Number of CPT codes per group
+Physicians who submitted Medicare claims
+CPT codes with more than 100 units
+Specialty with the highest total payments
+CPT units linked to diagnoses starting with “J”
+Patient demographics grouped by age
+Financial analysis per physician
+Financial analysis per transaction type
+🧠 SQL Concepts Used
+SELECT
+WHERE
+JOIN
+GROUP BY
+HAVING
+COUNT
+SUM
+CASE
+🔍 Key Insights
 
+This project highlights:
 
+The power of SQL in healthcare data analysis
+The importance of fact vs dimension modeling
+How joins connect multiple data sources
+The role of aggregation in discovering patterns
 
-Project Steps
+➡️ Example insights:
 
-1. Database Preparation
+Most profitable specialties
+Most frequent procedures
+Payment trends by payer type
+🛠️ Technologies Used
+🗄️ SQL Server
+💻 SQL (Structured Query Language)
+📊 Microsoft Excel (initial data exploration)
+✅ Conclusion
 
--   Creation of fact and dimension tables in SQL Server.
--   Definition of primary keys.
--   Importation of the dataset.
--   Creation of foreign keys linking the fact table to dimension tables.
+This project demonstrates how SQL and relational databases can be used to:
 
-2. Data Exploration
-
-Basic SQL queries were used to: - Inspect tables - Understand the
-structure of the dataset - Identify important columns for analysis
-
-Example: - CPTUnits → number of procedures - GrossCharge → amount
-billed - Payment → amount received
-
-3. SQL Analysis Queries
-
-Several analytical SQL queries were created to extract insights from the
-dataset.
-
-Examples of analyses performed:
-
-1.  Count of transactions with GrossCharge greater than $100
-2.  Number of unique patients
-3.  Number of CPT codes per CPT group
-4.  Number of physicians who submitted Medicare claims
-5.  CPT codes with more than 100 units
-6.  Medical specialty with the highest total payments
-7.  CPT units related to diagnoses starting with letter “J”
-8.  Demographic report of patients grouped by age
-9.  Financial analysis per physician
-10. Financial analysis per transaction type
-
-These queries demonstrate the use of: - SELECT - WHERE - JOIN - GROUP
-BY - HAVING - COUNT - SUM - CASE
-
-
-
-Key Insights
-
-This project highlights several important analytical concepts:
-
--   Healthcare billing data can be analyzed using relational databases.
--   Fact tables store measurable events, while dimension tables store
-    descriptive information.
--   SQL joins allow linking transactions with patient, physician, and
-    diagnosis information.
--   Aggregations help identify patterns such as the most common
-    procedures or the most profitable specialties.
-
-
-
-Technologies Used
-
--   SQL Server
--   SQL (Structured Query Language)
--   Excel (for initial dataset exploration)
+Structure complex healthcare data
+Perform advanced analysis
+Generate actionable insights
